@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --bg: #080C10;
+  --bg2: #0D1219;
+  --bg3: #131B24;
+  --surface: #181F2A;
+  --border: #253040;
+  --border2: #2E3D50;
+  --teal: #1B9E8E;
+  --teal-dim: #13716A;
+  --teal-glow: rgba(27,158,142,0.15);
+  --accent: #2AB5A3;
+  --white: #F5F2EE;
+  --silver: #D8D4CE;
+  --muted: #8FA0B0;
+  --danger: #E05252;
+  --gold: #C8A84B;
+  --r: 12px;
+  --r-sm: 8px;
+  
+  --background: #080C10;
+  --foreground: #F0F4F8;
+  --card: #181F2A;
+  --card-foreground: #F0F4F8;
+  --popover: #181F2A;
+  --popover-foreground: #F0F4F8;
+  --primary: #1B9E8E;
+  --primary-foreground: #F0F4F8;
+  --secondary: #131B24;
+  --secondary-foreground: #F0F4F8;
+  --muted-bg: #131B24;
+  --muted-foreground: #A0B0C0;
+  --accent-bg: #13716A;
+  --accent-foreground: #F0F4F8;
+  --destructive: #E05252;
+  --destructive-foreground: #F0F4F8;
+  --border-color: #253040;
+  --input: #253040;
+  --ring: #1B9E8E;
+  --radius: 12px;
+}
+
+@theme inline {
+  --font-sans: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Courier New', monospace;
+  --font-body: -apple-system, 'Helvetica Neue', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-bg);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border-color);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  /* Lock font size — prevents iOS Safari auto-enlarging text on rotate */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  /* Prevent horizontal overflow on all screens */
+  overflow-x: hidden;
+  max-width: 100vw;
+  /* Ensure text wraps rather than overflows */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Tap target size — prevents 300ms delay and accidental double-tap zoom */
+button, a, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent any element from breaking the viewport width */
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal-dim);
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px currentColor; }
+  50% { box-shadow: 0 0 16px currentColor; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease both;
+}
+
+/* Prevent text selection on interactive elements */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area for iOS */
+@supports (padding: max(0px)) {
+  .safe-area-bottom {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .safe-area-top {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border)];
+  }
+}
+
+/* ── RESPONSIVE SAFETY RULES ────────────────────────────────────────────────
+   Prevents text overflow, horizontal scroll, and layout breaks on all phones
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* All text containers wrap gracefully */
+p, span, div, li, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Tables and grids never cause horizontal overflow */
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Inputs stay within their containers on iOS */
+input, textarea, select {
+  max-width: 100%;
+  font-size: max(16px, 1em); /* Prevents iOS zoom on focus — must be >= 16px */
+  touch-action: manipulation;
+}
+
+/* Horizontal scroll containers get momentum scrolling on iOS */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sticky header never overflows */
+header {
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+/* ── THEME MODE: initialise CSS text vars (dark default) ────────────────────
+   applyTheme() writes --text-rgb and all --text-XX vars on every theme change.
+   These defaults cover the initial render before JS fires.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --text-rgb: 245,242,238;
+  --text-90: rgba(245,242,238,0.90);
+  --text-80: rgba(245,242,238,0.80);
+  --text-70: rgba(245,242,238,0.70);
+  --text-60: rgba(245,242,238,0.60);
+  --text-55: rgba(245,242,238,0.55);
+  --text-50: rgba(245,242,238,0.50);
+  --text-45: rgba(245,242,238,0.45);
+  --text-40: rgba(245,242,238,0.40);
+  --text-35: rgba(245,242,238,0.35);
+  --text-30: rgba(245,242,238,0.30);
+  --text-25: rgba(245,242,238,0.25);
+  --text-20: rgba(245,242,238,0.20);
+  --text-15: rgba(245,242,238,0.15);
+  --text-10: rgba(245,242,238,0.10);
+  --text-06: rgba(245,242,238,0.06);
+  --text-04: rgba(245,242,238,0.04);
+}
+
+/* Light theme overrides — when data-theme-mode="light" is set by applyTheme() */
+[data-theme-mode="light"] {
+  color-scheme: light;
+}
+
+/* Any remaining hardcoded white text that wasn't caught by the component scan */
+[data-theme-mode="light"] .text-white,
+[data-theme-mode="light"] [class*="text-white"] {
+  color: var(--white) !important;
+}
